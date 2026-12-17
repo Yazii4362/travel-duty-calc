@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외여행 면세한도 계산기 | 관세·기내 수하물 규정 - 여행면세</title>
+<meta name="description" content="해외에서 산 물건 값을 넣으면 800달러 면세 한도 초과분과 예상 관세·부가세를 계산합니다. 대한항공·제주항공·피치항공 등 항공사별 기내·위탁 수하물 무게도 비교하세요.">
+<link rel="canonical" href="https://travel-duty-calc.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="여행면세">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여행면세">
+<meta property="og:title" content="해외여행 면세한도 계산기 | 관세·수하물 규정">
+<meta property="og:description" content="면세 한도 초과분과 예상 세금, 항공사별 수하물 규정을 한 번에 확인하세요.">
+<meta property="og:url" content="https://travel-duty-calc.vercel.app/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="여행면세 · 면세한도 계산기">
+<meta name="twitter:description" content="800달러 면세 한도와 예상 관세, 기내 수하물 무게 계산.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "여행면세 - 면세 한도·항공사 수하물 계산기",
+  "url": "https://travel-duty-calc.vercel.app/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "해외 구매 금액의 면세 한도 초과분과 예상 관세를 계산하고, 항공사별 수하물 규정을 비교합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">✈️</span><span class="brand__name">여행면세</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="#calc">면세</a>
+      <a href="#baggage">수하물</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Travel duty</p>
+      <h1>면세 한도,<br>넘었을까요?</h1>
+      <p class="lede">해외에서 산 물건 값을 넣으면 800달러 면세 한도 초과분과 예상 관세·부가세를 계산합니다. 항공사별 기내·위탁 수하물 무게도 함께 확인하세요.</p>
+      <ul class="hero__tags">
+        <li>면세 800달러</li>
+        <li>예상 세금 계산</li>
+        <li>8개 항공사 비교</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-slot="top"></div>
+  </div>
+
+  <section id="calc" class="section wrap">
+    <div class="card card--pad">
+      <form id="dutyForm" autocomplete="off">
+        <div class="field">
+          <span class="field__label">결제 통화</span>
+          <div class="seg" id="curSeg" role="group" aria-label="결제 통화">
+            <button type="button" data-cur="USD" aria-pressed="true">달러 (USD)</button>
+            <button type="button" data-cur="JPY" aria-pressed="false">엔화 (JPY)</button>
+            <button type="button" data-cur="KRW" aria-pressed="false">원화 (KRW)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="amount">구매 금액</label>
+          <div class="input-group">
+            <input class="input" type="number" id="amount" inputmode="decimal" min="0" step="1" value="1200" required>
+            <span class="input-suffix" id="curSuffix">USD</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fx">환율 (원 / 1단위)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="fx" inputmode="decimal" min="1" step="0.1" value="1430" required>
+            <span class="input-suffix">원</span>
+          </div>
+          <p class="field__hint">면세 한도(800달러)도 같은 환율로 환산합니다. 매매기준율은 하루에 한 번 고시됩니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="tariff">관세율 (%)</label>
+          <select class="select" id="tariff">
+            <option value="8">일반 물품 · 8%</option>
+            <option value="13">의류·신발 · 13%</option>
+            <option value="6.5">가방·지갑 · 6.5%</option>
+            <option value="0">화장품·향수 · 0% (부가세만)</option>
+            <option value="20">주류 · 20%</option>
+          </select>
+          <p class="field__hint">물품 종류에 따라 관세율이 다릅니다. 정확한 세율은 관세청 UNIPASS에서 확인할 수 있습니다.</p>
+        </div>
+
+        <button class="btn" type="submit">예상 세금 계산하기</button>
+      </form>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="resTitle">예상 세금</h2>
+        <span class="pill pill--brand" id="resPill">면세</span>
+      </div>
+      <div class="result__body" id="resBody"></div>
+      <div class="result__foot" id="resFoot"></div>
+    </div>
+
+    <div class="ad-slot" data-slot="result"></div>
+  </section>
+
+  <section id="baggage" class="section wrap">
+    <div class="section__head">
+      <h2>내 캐리어, 규정에 맞을까?</h2>
+      <p>항공사와 무게를 넣으면 기내·위탁 기준을 바로 확인합니다.</p>
+    </div>
+    <div class="card card--pad">
+      <form id="bagForm" autocomplete="off">
+        <div class="field">
+          <label for="airline">항공사</label>
+          <select class="select" id="airline">
+            <option value="ke">대한항공</option>
+            <option value="oz">아시아나항공</option>
+            <option value="7c">제주항공</option>
+            <option value="lj">진에어</option>
+            <option value="tw">티웨이항공</option>
+            <option value="bx">에어부산</option>
+            <option value="mm">피치항공</option>
+            <option value="zg">집에어 (ZIPAIR)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bagWeight">캐리어 무게 (kg)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="bagWeight" inputmode="decimal" min="0" max="40" step="0.1" value="12" required>
+            <span class="input-suffix">kg</span>
+          </div>
+        </div>
+        <button class="btn btn--ghost" type="submit">수하물 규정 확인하기</button>
+      </form>
+    </div>
+
+    <div class="result" id="bagResult" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="bagTitle">수하물 판정</h2>
+        <span class="pill" id="bagPill">대기</span>
+      </div>
+      <div class="result__body" id="bagBody"></div>
+      <div class="result__foot" id="bagFoot"></div>
+    </div>
+
+    <div class="prose mt-24">
+      <h3>항공사별 수하물 한도 (국제선 일반석 기준)</h3>
+      <table>
+        <thead><tr><th>항공사</th><th>기내</th><th>위탁</th></tr></thead>
+        <tbody>
+          <tr><td>대한항공</td><td>10kg · 55×40×20cm</td><td>23kg 1개 (미주 2개)</td></tr>
+          <tr><td>아시아나항공</td><td>10kg · 55×40×20cm</td><td>23kg 1개 (미주 2개)</td></tr>
+          <tr><td>제주항공</td><td>10kg · 55×40×20cm</td><td>15kg (운임별 구매)</td></tr>
+          <tr><td>진에어</td><td>10kg · 55×40×20cm</td><td>15kg (운임별 구매)</td></tr>
+          <tr><td>티웨이항공</td><td>10kg · 55×40×20cm</td><td>15kg (운임별 구매)</td></tr>
+          <tr><td>에어부산</td><td>10kg · 55×40×20cm</td><td>15kg (운임별 구매)</td></tr>
+          <tr><td>피치항공</td><td>7kg · 50×40×25cm</td><td>20kg (구매)</td></tr>
+          <tr><td>집에어</td><td>7kg · 56×36×23cm</td><td>30kg까지 (구매)</td></tr>
+        </tbody>
+      </table>
+      <p class="small">노선·운임 등급에 따라 달라질 수 있습니다. 예약 후 발권 항공사의 수하물 규정을 다시 확인하세요.</p>
+    </div>
+  </section>
+
+  <section id="guide" class="section wrap">
+    <div class="section__head">
+      <h2>사용법</h2>
+      <p>두 가지만 계산하면 됩니다.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>구매 금액과 환율을 넣습니다</h3>
+        <p>면세점·현지에서 쓴 금액을 통화에 맞춰 넣으세요. 환율은 결제한 카드사의 청구 환율이나 매매기준율을 넣으면 더 정확합니다.</p>
+      </li>
+      <li>
+        <h3>물품 종류를 고릅니다</h3>
+        <p>관세율은 물품마다 다릅니다. 의류·신발, 가방, 화장품, 주류 중 가장 가까운 항목을 선택하세요.</p>
+      </li>
+      <li>
+        <h3>수하물 무게를 확인합니다</h3>
+        <p>캐리어 무게를 넣으면 항공사 기내·위탁 기준과 비교해 초과 여부를 알려 줍니다. LCC는 위탁 수하물을 미리 구매하면 저렴합니다.</p>
+      </li>
+    </ol>
+
+    <div class="divider"></div>
+
+    <div class="prose mt-24">
+      <h2>여행자 면세 한도는 800달러</h2>
+      <p>해외에서 구입해 국내로 가져오는 물품은 1인당 미화 800달러까지 면세됩니다. 여행 기간이나 방문 국가 수와 관계없이 1회 입국 기준으로 적용되며, 가족이 함께 입국하면 각자의 한도를 합산할 수 있습니다.</p>
+      <p>다만 모든 물품이 800달러 안에서 면세되는 것은 아닙니다. <strong>주류 1병(2L 이하, 400달러 이하), 담배 200개비(궐련), 향수 60ml</strong>는 별도 한도가 있어, 이 범위를 넘으면 800달러 한도와 관계없이 세금이 부과됩니다.</p>
+
+      <h3>세금은 어떻게 계산될까</h3>
+      <p>면세 한도를 넘으면 초과분 전체에 대해 관세와 부가세가 붙습니다. 과세가격은 구매 가격에 운임·보험료를 더한 금액(과세가격)을 기준으로 하며, 여기서 800달러를 뺀 금액이 과세 대상입니다.</p>
+      <ul>
+        <li><strong>관세</strong> = 과세 대상 금액 × 관세율 (물품별 0~20%)</li>
+        <li><strong>부가세</strong> = (과세 대상 금액 + 관세) × 10%</li>
+        <li><strong>총 부담</strong> = 관세 + 부가세 — 대략 과세 대상 금액의 18~20% 수준</li>
+      </ul>
+      <p>예를 들어 1,200달러어치 옷(관세 13%)을 사 왔다면, 400달러가 과세 대상입니다. 원화로 약 57만 원, 관세 약 7만 4천 원, 부가세 약 6만 4천 원으로 총 14만 원 안팎이 됩니다.</p>
+
+      <h2>자진신고하면 30% 감면</h2>
+      <p>세관을 통과하기 전에 자진신고하면 산출 세액의 30%를 감면받습니다(감면 한도 15만 원). 세관 직원이 발견하면 감면이 없고 가산세가 붙을 수 있으니, 한도가 애매하면 신고하는 편이 안전합니다. 입국장의 자진신고서 작성대에서 신고서를 작성하면 됩니다.</p>
+
+      <h2>수하물, 이렇게 준비하세요</h2>
+      <p>기내 반입 액체류는 100ml 이하 용기, 1인당 1L 비닐봉투 1개로 제한됩니다. 보조배터리와 리튬 배터리는 반드시 기내에 들고 타야 하고, 위탁 수하물에 넣으면 보안 검색에서 적발됩니다. 100Wh 초과 160Wh 이하 배터리는 항공사 승인이 필요합니다.</p>
+      <p>LCC는 위탁 수하물이 운임에 포함되지 않는 경우가 많습니다. 출발 24시간 전까지 미리 구매하면 공항에서 결제하는 것보다 저렴합니다. 캐리어 무게는 집에서 체중계로 재 보면 공항에서 초과 요금을 내는 일을 줄일 수 있습니다.</p>
+    </div>
+
+    <div class="ad-slot" data-slot="guide"></div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+      <p>면세 한도와 수하물에 대한 질문 5가지</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>가족과 함께 여행하면 면세 한도가 늘어나나요?</summary>
+        <div class="faq__a"><p>함께 입국하는 가족은 1인 800달러 한도를 합산할 수 있습니다. 4인 가족이면 3,200달러까지 면세 범위입니다. 단, 주류·담배·향수의 개별 한도는 사람 수만큼 인정됩니다.</p></div>
+      </details>
+      <details>
+        <summary>면세점에서 산 물건도 한도에 포함되나요?</summary>
+        <div class="faq__a"><p>포함됩니다. 출국 면세점에서 산 물건도 입국 시 휴대품으로 합산해야 합니다. 다만 입국장 인도장에서 받는 면세품은 별도로 관리되므로, 구매 시 안내를 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>1,000달러를 넘으면 통관이 달라지나요?</summary>
+        <div class="faq__a"><p>미화 1,000달러를 초과하면 목록통관이 아닌 일반통관 대상이 되어 세관에 직접 신고해야 합니다. 이 경우 물품 종류에 따라 식품검역·전기용품 안전인증 등 추가 확인이 필요할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>기내에 캐리어를 들고 탈 수 있나요?</summary>
+        <div class="faq__a"><p>항공사별 기내 수하물 한도(무게·크기·개수)를 넘으면 안 됩니다. 대형 항공사는 10kg, LCC는 7~10kg이 일반적이며, 크기 기준(55×40×20cm)도 함께 확인해야 합니다. 초과하면 탑승구에서 위탁으로 전환되며 요금이 붙을 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>세금을 내지 않고 반입하면 어떻게 되나요?</summary>
+        <div class="faq__a"><p>미신고 적발 시 산출 세액의 40%(최대 2년 이하 징역 또는 벌금)에 해당하는 가산세가 부과될 수 있고, 자진신고 감면도 받을 수 없습니다. 금액이 크면 관세법 위반으로 처벌받을 수 있으니 반드시 신고하세요.</p></div>
+      </details>
+    </div>
+
+    <div class="related">
+      <div class="section__head">
+        <h2>다른 생활 계산기</h2>
+        <p>같이 쓰면 좋은 무료 계산기 6종</p>
+      </div>
+      <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>시술사이클</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥칼로리</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>영양제타임</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://rent-converter.vercel.app/"><span class="related__emoji">🏠</span><span class="related__txt"><b>전월세계산</b><span>전환율·보증금 손익분기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인시계</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><span class="brand__mark" aria-hidden="true">✈️</span>여행면세</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>여행면세의 계산 결과는 일반적인 규정을 정리한 <strong>참고용 정보</strong>이며, 세무·법률 자문이 아닙니다. 실제 세액과 수하물 규정은 관세청과 항공사 공식 안내를 확인하세요.</p>
+      <p>© 2026 여행면세. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/ad-config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
