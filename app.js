@@ -45,7 +45,7 @@
       '<li><span class="k">구매 금액</span><span class="v">' + won(purchase) + "원</span></li>" +
       '<li><span class="k">면세 한도</span><span class="v">' + won(limitFx) + "원<em>800 USD</em></span></li>" +
       '<li><span class="k">과세 대상</span><span class="v">' + won(over) + "원</span></li>" +
-      '<li><span class="k">관세 (" + (Math.round(tariff * 1000) / 10) + "%)</span><span class="v">' + won(duty) + "원</span></li>" +
+      '<li><span class="k">관세 ' + (Math.round(tariff * 1000) / 10) + '%</span><span class="v">' + won(duty) + "원</span></li>" +
       '<li><span class="k">부가세 (10%)</span><span class="v">' + won(vat) + "원</span></li>" +
       '<li class="is-total"><span class="k">총 예상 세액</span><span class="v">' + won(totalTax) + "원</span></li>" +
       '<li><span class="k">자진신고 시 (30% 감면)</span><span class="v">' + won(selfReport) + "원</span></li>";
